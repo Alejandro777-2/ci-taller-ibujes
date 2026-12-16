@@ -1,0 +1,25 @@
+name: CI Spring Boot - Ibujes
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Compilar, probar y construir imagen
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v3
+
+      - name: Instalar Java 17 (Temurin)
+        uses: actions/setup-java@v3
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Compilar y ejecutar pruebas unitarias e integración
+        run: mvn -B clean verify
+
+      - name: Construir imagen Docker
+        run: docker build -t myapp:latest .
